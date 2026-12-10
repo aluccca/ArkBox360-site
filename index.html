@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArkBox360 — ARK: Survival Evolved no Xbox 360</title>
+  <meta name="description" content="Projeto homebrew que recria ARK: Survival Evolved nativamente no Xbox 360. Engine própria, 100% offline e BYOA. Galeria, trailers, roadmap e apoio do projeto.">
+  <meta property="og:title" content="ArkBox360 — ARK: Survival Evolved no Xbox 360">
+  <meta property="og:description" content="Um mundo aberto de dinossauros rodando num console de 2005. Engine própria, 100% offline, BYOA.">
+  <meta property="og:image" content="https://aluccca.github.io/ArkBox360-site/assets/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/art/trex.png">
+  <meta name="theme-color" content="#0b0f0c">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Sprite de ícones (traço branco sobre botões estilo controle) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/><path d="M10 16.5a2 2 0 0 0 4 0c0-1.5-2-2.5-2-4-1 1.2-2 2.4-2 4z"/></symbol>
+    <symbol id="i-dino" viewBox="0 0 24 24"><path d="M3 9.5c0-2.5 2.5-4.5 6-4.5 3 0 4.5 1.4 5 3.5.3 1.5 1.5 2 3 2.3 2.2.4 4 1.9 4 4.2v.5H15l-2 4h-2l1-4H9.5c-3.5 0-6.5-2.4-6.5-6z"/><path d="M3.4 11.5H8"/><circle cx="7" cy="8" r=".6" fill="currentColor"/><path d="M15 15v4"/></symbol>
+    <symbol id="i-hut" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/><path d="M7 6.5 4 4M17 6.5l3-2.5"/></symbol>
+    <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 2.5c3.8 0 7 6.2 7 11a7 7 0 0 1-14 0c0-4.8 3.2-11 7-11z"/><path d="m8 12 2 2 2-2.5 2 2.5 2-2"/></symbol>
+    <symbol id="i-volcano" viewBox="0 0 24 24"><path d="M2 21 8.5 9h7L22 21z"/><path d="M8.5 9 10 11l2-1 2 1 1.5-2"/><path d="M10 6c0-2 1-3 2-3s2 1 2 3M8 4.5C7 3 7.5 1.8 9 1.5M16 4.5c1-1.5.5-2.7-1-3"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15z"/><path d="m8 18-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="m11 9-2 3.5h3L10 16"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v5h8V3"/><rect x="7.5" y="13" width="9" height="5" rx="1"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H3.5a3.5 3.5 0 0 0 3.8 4M17 5h3.5a3.5 3.5 0 0 1-3.8 4"/><path d="M12 13v4M8 21h8M9.5 17h5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M12 4v13M8 21h8"/><circle cx="7.2" cy="10.5" r="1.6"/><circle cx="16.8" cy="10.5" r="1.6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  </svg>
+
+  <!-- ══════════════ NAV ══════════════ -->
+  <header class="nav" id="topo">
+    <div class="container nav-inner">
+      <a href="#topo" class="logo"><i class="rol-mini" aria-hidden="true"><b></b><b></b><b></b><b></b></i>ARK<span>BOX</span>360</a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#projeto" data-i18n="nav.projeto">O Projeto</a>
+        <a href="#recursos" data-i18n="nav.recursos">Recursos</a>
+        <a href="#galeria" data-i18n="nav.galeria">Galeria</a>
+        <a href="#trailers" data-i18n="nav.trailers">Trailers</a>
+        <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+        <a href="#apoie" data-i18n="nav.apoie">Apoie</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+          <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+        </div>
+        <a href="#apoie" class="btn btn-primary btn-sm" data-i18n="nav.cta">Apoie o projeto</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <!-- ══════════════ HERO: cena de selva em camadas (parallax) ══════════════ -->
+  <section class="hero" id="inicio">
+    <div class="scene" aria-hidden="true">
+      <img class="layer painting" data-depth="0.18" src="assets/img/hero-bg.jpg" alt="" fetchpriority="high">
+      <div class="flock">
+        <img class="ptera p1" src="assets/art/ptera.svg" alt="">
+        <img class="ptera p2" src="assets/art/ptera.svg" alt="">
+        <img class="ptera p3" src="assets/art/ptera.svg" alt="">
+      </div>
+      <div class="fog fog-back"></div>
+      <div class="fog fog-front"></div>
+      <div class="fireflies" id="fireflies"></div>
+      <div class="hero-fade"></div>
+    </div>
+
+    <div class="container hero-content">
+      <!-- Anel de luz (quatro quadrantes acendem no "boot") -->
+      <div class="rol" aria-hidden="true"><i class="q q1"></i><i class="q q2"></i><i class="q q3"></i><i class="q q4"></i></div>
+      <div class="hero-badges">
+        <span class="badge" data-i18n="hero.badge1">Homebrew</span>
+        <span class="badge badge-xbox" data-i18n="hero.badge2">Xbox 360</span>
+        <span class="badge" data-i18n="hero.badge3">100% Offline</span>
+        <span class="badge" data-i18n="hero.badge4">BYOA</span>
+      </div>
+      <h1 data-i18n="hero.title">ARK: Survival Evolved<br><em>no Xbox 360</em></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Um projeto homebrew que recria a experiência de sobrevivência de ARK nativamente no console — engine própria, sem servidor, sem loja. Só você, os dinossauros e um console de 2005.</p>
+      <div class="hero-specs" aria-hidden="true">
+        <span>IBM Xenon · 3 cores · 3.2 GHz</span>
+        <span class="dot">•</span>
+        <span>ATI Xenos · 720p</span>
+        <span class="dot">•</span>
+        <span>512 MB RAM</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#apoie" class="btn btn-primary"><span class="glyph glyph-a" aria-hidden="true">A</span><span data-i18n="hero.cta1">Apoie o projeto</span></a>
+        <a href="#showcase" class="btn btn-ghost"><span class="glyph glyph-x" aria-hidden="true">X</span><span data-i18n="hero.cta2">Veja o jogo rodando</span></a>
+      </div>
+      <a href="#apoie" class="hero-goal" id="heroGoal">
+        <span class="hero-goal-label"><span data-i18n="goal.heroLabel">Meta para o lançamento</span> · <b id="heroGoalPct">0%</b></span>
+        <span class="hero-goal-bar"><i id="heroGoalFill"></i></span>
+      </a>
+    </div>
+
+    <a href="#showcase" class="press-start"><span data-i18n="hero.start">Pressione START</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- ══════════════ VITRINE: captura real numa TV ══════════════ -->
+  <section class="showcase" id="showcase">
+    <div class="container">
+      <figure class="tv">
+        <div class="tv-screen">
+          <img src="assets/gallery-curated/07_2026-12-08_por-do-sol-praia-sul-terceira-pessoa.jpg" alt="Captura do jogo rodando no Xbox 360: sobrevivente em terceira pessoa na praia sul ao pôr do sol" width="1280" height="720" loading="eager">
+          <span class="tv-osd" aria-hidden="true">AV · 720p</span>
+        </div>
+        <div class="tv-chin" aria-hidden="true"><span class="tv-led"></span></div>
+        <figcaption data-i18n="hero.caption">Captura real do protótipo rodando em hardware Xbox 360.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ══════════════ PAINEL DE PROGRESSO + STATS ══════════════ -->
+  <section class="stats" id="progresso">
+    <div class="container stats-wrap">
+      <div class="progress-box">
+        <div class="ring" id="ring" data-percent="0">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fill" cx="60" cy="60" r="52"></circle>
+            <g class="ring-gaps"><rect x="58" y="2" width="4" height="12"/><rect x="58" y="106" width="4" height="12"/><rect x="2" y="58" width="12" height="4"/><rect x="106" y="58" width="12" height="4"/></g>
+          </svg>
+          <div class="ring-label">
+            <strong id="ringPercent">0%</strong>
+            <span data-i18n="progress.label">do plano concluído</span>
+          </div>
+        </div>
+        <p class="ring-note" id="ringNote" data-i18n="progress.note">Marcos validados em hardware real vs. etapas totais do plano de porte completo.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><strong>10/18</strong><span data-i18n="stats.m1">etapas do plano concluídas</span></div>
+        <div class="stat"><strong>95</strong><span data-i18n="stats.m2">espécies jogáveis</span></div>
+        <div class="stat"><strong>30</strong><span data-i18n="stats.m3">FPS no Xbox 360 real</span></div>
+        <div class="stat"><strong>720p</strong><span data-i18n="stats.m4">resolução nativa no console</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dino-track" aria-hidden="true"></div>
+
+  <!-- ══════════════ O PROJETO ══════════════ -->
+  <section class="section" id="projeto">
+    <img class="vine vine-l" src="assets/art/vine.svg" alt="" aria-hidden="true">
+    <img class="vine vine-r" src="assets/art/vine.svg" alt="" aria-hidden="true">
+    <div class="container">
+      <h2 class="section-title" data-i18n="projeto.title">O Projeto</h2>
+      <p class="section-lead" data-i18n="projeto.lead">Por que colocar um jogo de mundo aberto de 2015 num console de 2005?</p>
+      <div class="projeto-grid">
+        <div class="projeto-text">
+          <p data-i18n="projeto.p1">O <strong>ArkBox360</strong> é a reimplementação de <em>ARK: Survival Evolved</em> para <strong>Xbox 360</strong>, com uma <strong>engine própria</strong> escrita do zero para tirar o máximo do hardware do console.</p>
+          <p data-i18n="projeto.p2">O resultado é uma experiência <strong>single-player offline</strong> com o loop completo de sobrevivência: coletar, construir, domesticar, criar dinossauros, explorar cavernas e enfrentar bosses — tudo a 30 FPS, sem depender de nenhum servidor ou loja online.</p>
+          <p data-i18n="projeto.p3">Cada marco só é dado como concluído depois de rodar em <strong>console real</strong>. Os detalhes técnicos ficam reservados até o lançamento.</p>
+        </div>
+        <aside class="byoa-card">
+          <h3 data-i18n="projeto.byoaTitle">Modelo BYOA</h3>
+          <p data-i18n="projeto.byoaP1"><em>Bring Your Own Assets.</em> O projeto distribui <strong>apenas a engine e as ferramentas</strong>. Nenhum asset proprietário é distribuído.</p>
+          <p data-i18n="projeto.byoaP2">Quem possui o jogo original usa uma ferramenta simples para preparar a própria cópia para o console. Você traz o jogo; a engine faz o resto.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ RECURSOS ══════════════ -->
+  <section class="section section-alt" id="recursos">
+    <div class="leaf-edge" aria-hidden="true"></div>
+    <div class="container">
+      <h2 class="section-title" data-i18n="recursos.title">O que já está jogável</h2>
+      <p class="section-lead" data-i18n="recursos.lead">Cada recurso abaixo já roda em Xbox 360 real.</p>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-icon btn-a" aria-hidden="true"><svg><use href="#i-fire"/></svg></div>
+          <h3 data-i18n="recursos.c1t">Loop de Sobrevivência</h3>
+          <p data-i18n="recursos.c1p">Vida, stamina, oxigênio, fome, sede e peso. Fogueira, culinária, inventário, hotbar e câmera em 1ª/3ª pessoa com ciclo dia/noite.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon btn-b" aria-hidden="true"><svg><use href="#i-dino"/></svg></div>
+          <h3 data-i18n="recursos.c2t">95 Espécies & Domesticação</h3>
+          <p data-i18n="recursos.c2p">Dezenas de criaturas com comportamentos próprios, torpor e nocaute, domesticação, montarias — incluindo voo no Pteranodon — e habilidades especiais.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon btn-x" aria-hidden="true"><svg><use href="#i-hut"/></svg></div>
+          <h3 data-i18n="recursos.c3t">Construção Completa</h3>
+          <p data-i18n="recursos.c3p">Da palha ao metal e Tek: snap-grid, jangadas navegáveis, agricultura com irrigação e rede elétrica com geradores, geladeiras e auto-torretas.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon btn-y" aria-hidden="true"><svg><use href="#i-egg"/></svg></div>
+          <h3 data-i18n="recursos.c4t">Breeding</h3>
+          <p data-i18n="recursos.c4p">Acasalamento, ovos com incubação térmica, eclosão de filhotes, crescimento e imprinting — a progressão genética completa do ARK.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon btn-a" aria-hidden="true"><svg><use href="#i-volcano"/></svg></div>
+          <h3 data-i18n="recursos.c5t">The Island & Bosses</h3>
+          <p data-i18n="recursos.c5p">Mapa com biomas, cavernas, artefatos colecionáveis, obeliscos e arenas de boss multi-fase.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon btn-b" aria-hidden="true"><svg><use href="#i-rain"/></svg></div>
+          <h3 data-i18n="recursos.c6t">Clima & Temperatura</h3>
+          <p data-i18n="recursos.c6p">Chuva, neblina, hipotermia e hipertermia com isolamento real por roupa e abrigo — o mundo reage a você.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon btn-x" aria-hidden="true"><svg><use href="#i-cpu"/></svg></div>
+          <h3 data-i18n="recursos.c7t">Desempenho no Console</h3>
+          <p data-i18n="recursos.c7p">Mundo aberto vivo, com dezenas de dinossauros e estruturas ao mesmo tempo, rodando liso no hardware original.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon btn-y" aria-hidden="true"><svg><use href="#i-save"/></svg></div>
+          <h3 data-i18n="recursos.c8t">Save/Load & Menus</h3>
+          <p data-i18n="recursos.c8p">Progresso salvo no console, menu principal completo, opções de dificuldade e áudio e instalação simples.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="dino-track" aria-hidden="true"></div>
+
+  <!-- ══════════════ GALERIA (CARROSSEL) ══════════════ -->
+  <section class="section" id="galeria">
+    <div class="container">
+      <h2 class="section-title" data-i18n="galeria.title">Galeria</h2>
+      <p class="section-lead" data-i18n="galeria.lead">Capturas reais do protótipo rodando em Xbox 360 — sem emulador, sem render de marketing. O que você vê é o Xenon de verdade.</p>
+      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carrossel" data-i18n-attr-aria="galeria.aria">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button type="button" class="carousel-btn prev" id="carPrev" aria-label="Anterior">‹</button>
+        <button type="button" class="carousel-btn next" id="carNext" aria-label="Próxima">›</button>
+        <div class="carousel-dots" id="carDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ TRAILERS ══════════════ -->
+  <section class="section section-alt" id="trailers">
+    <div class="leaf-edge" aria-hidden="true"></div>
+    <div class="container">
+      <h2 class="section-title" data-i18n="trailers.title">Trailers & Gameplay</h2>
+      <p class="section-lead" data-i18n="trailers.lead">Gameplay gravado direto do console. Sem corte, sem truque — só o hardware de 2005 suando para segurar um ecossistema inteiro.</p>
+      <div class="trailers-grid" id="trailersGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ ROADMAP ══════════════ -->
+  <section class="section" id="roadmap">
+    <img class="vine vine-l" src="assets/art/vine.svg" alt="" aria-hidden="true">
+    <img class="vine vine-r" src="assets/art/vine.svg" alt="" aria-hidden="true">
+    <div class="container">
+      <h2 class="section-title" data-i18n="roadmap.title">Roadmap</h2>
+      <p class="section-lead" data-i18n="roadmap.lead">Dez de dezoito etapas concluídas no plano de porte completo — gameplay validado no console; desempenho e paridade total ainda em andamento.</p>
+
+      <ol class="timeline" id="timeline">
+        <li class="done"><span class="tl-tag">M0</span><div><strong data-i18n="roadmap.m0t">PoC Xenos</strong><p data-i18n="roadmap.m0p">Primeira imagem na GPU do console + primeiro Dodo animado.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M1</span><div><strong data-i18n="roadmap.m1t">Gráficos & Áudio</strong><p data-i18n="roadmap.m1p">Base gráfica e de áudio rodando nativamente no console.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M2</span><div><strong data-i18n="roadmap.m2t">Core Survival</strong><p data-i18n="roadmap.m2p">Stats de sobrevivência, fogueira, ciclo dia/noite, 1ª/3ª pessoa.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M3</span><div><strong data-i18n="roadmap.m3t">Crafting & Construção</strong><p data-i18n="roadmap.m3p">XP, níveis, engrams, crafting e construção em palha e madeira.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M4</span><div><strong data-i18n="roadmap.m4t">Criaturas, Taming & Montaria</strong><p data-i18n="roadmap.m4p">Criaturas animadas, comportamento, torpor, domesticação, assobio e voo.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M5</span><div><strong data-i18n="roadmap.m5t">Terreno & Streaming</strong><p data-i18n="roadmap.m5p">Terreno, streaming do mundo, clima e temperatura.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M6</span><div><strong data-i18n="roadmap.m6t">Infraestrutura</strong><p data-i18n="roadmap.m6p">Pedra e metal, jangadas, agricultura, rede elétrica e save/load persistente.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M7</span><div><strong data-i18n="roadmap.m7t">100% das Criaturas</strong><p data-i18n="roadmap.m7p">Catálogo completo de espécies, habilidades especiais e armaduras de sela.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M8</span><div><strong data-i18n="roadmap.m8t">Breeding & Exploração</strong><p data-i18n="roadmap.m8p">Acasalamento, incubação, filhotes, imprinting, Pursuits offline e Explorer Notes.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li class="done"><span class="tl-tag">M9</span><div><strong data-i18n="roadmap.m9t">Cavernas & Bosses</strong><p data-i18n="roadmap.m9p">6 cavernas, artefatos, 3 obeliscos, bosses multi-fase e recompensas Tek.</p></div><span class="tl-g" aria-label="100 G">100<b>G</b></span><span class="tl-status" data-i18n="status.ok">Validado</span></li>
+        <li><span class="tl-tag">M10</span><div><strong data-i18n="roadmap.m10t">Performance & Estabilidade</strong><p data-i18n="roadmap.m10p">Otimização e estabilidade sob carga — a meta de 30 FPS estáveis ainda não foi atingida.</p></div><span class="tl-g" aria-label="50 G">50<b>G</b></span><span class="tl-status" data-i18n="status.wip">Em andamento</span></li>
+        <li><span class="tl-tag">M11</span><div><strong data-i18n="roadmap.m11t">UX Final & BYOA 1-Clique</strong><p data-i18n="roadmap.m11p">Menus, pausa, controles e opções prontos; validação final e instalação simplificada em andamento.</p></div><span class="tl-g" aria-label="50 G">50<b>G</b></span><span class="tl-status" data-i18n="status.wip">Em andamento</span></li>
+      </ol>
+
+      <div class="next-steps">
+        <h3 data-i18n="roadmap.nextTitle">Próximos horizontes</h3>
+        <ul>
+          <li data-i18n="roadmap.n1">Mundo maior, com mais vegetação e detalhes.</li>
+          <li data-i18n="roadmap.n2">Polimento visual e desempenho: grama, pelagem, água, sombras, animações e a meta de 30 FPS estáveis.</li>
+          <li data-i18n="roadmap.n3">Paridade de gameplay: biomas, spawns, receitas e pursuits.</li>
+          <li data-i18n="roadmap.n4">Release público com guia de instalação passo a passo.</li>
+        </ul>
+      </div>
+
+      <!-- Pretensões futuras: conquistas "trancadas" -->
+      <div class="future">
+        <h3 class="future-title" data-i18n="future.title">Depois do lançamento</h3>
+        <p class="future-lead" data-i18n="future.lead">Ambições para quando a base estiver no ar. Sem data marcada — o lançamento vem primeiro.</p>
+        <div class="future-grid">
+          <article class="locked">
+            <div class="locked-icon" aria-hidden="true"><svg><use href="#i-map"/></svg><span class="lock"><svg><use href="#i-lock"/></svg></span></div>
+            <div>
+              <h4 data-i18n="future.f1t">Novos mapas</h4>
+              <p data-i18n="future.f1p">Outros mapas do universo ARK, com biomas, criaturas e desafios próprios.</p>
+              <span class="locked-tag" data-i18n="future.tag">Em planejamento</span>
+            </div>
+          </article>
+          <article class="locked">
+            <div class="locked-icon" aria-hidden="true"><svg><use href="#i-split"/></svg><span class="lock"><svg><use href="#i-lock"/></svg></span></div>
+            <div>
+              <h4 data-i18n="future.f2t">Multiplayer local</h4>
+              <p data-i18n="future.f2p">Sobreviver em dupla no mesmo console, com tela dividida — do jeito clássico do Xbox 360.</p>
+              <span class="locked-tag" data-i18n="future.tag">Em planejamento</span>
+            </div>
+          </article>
+          <article class="locked">
+            <div class="locked-icon" aria-hidden="true"><svg><use href="#i-globe"/></svg><span class="lock"><svg><use href="#i-lock"/></svg></span></div>
+            <div>
+              <h4 data-i18n="future.f3t">Multiplayer online</h4>
+              <p data-i18n="future.f3p">Tribos com amigos em partidas online, cada um no seu console.</p>
+              <span class="locked-tag" data-i18n="future.tag">Em planejamento</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dino-track" aria-hidden="true"></div>
+
+  <!-- ══════════════ TECNOLOGIA ══════════════ -->
+  <section class="section section-fossil" id="tecnologia">
+    <div class="container">
+      <h2 class="section-title" data-i18n="tech.title">Feito para o console</h2>
+      <p class="section-lead" data-i18n="tech.lead">Um mundo aberto inteiro dentro de um console de 2005 — sem atalhos, sem emulação.</p>
+      <div class="hw" aria-hidden="true">
+        <div class="hw-chip hw-cpu">
+          <div class="hw-label">IBM XENON · 3.2 GHz</div>
+          <div class="hw-cores">
+            <div class="hw-core"><span>CORE 0</span><i></i><i></i></div>
+            <div class="hw-core"><span>CORE 1</span><i></i><i></i></div>
+            <div class="hw-core"><span>CORE 2</span><i></i><i></i></div>
+          </div>
+          <div class="hw-foot">6 THREADS DE HARDWARE</div>
+        </div>
+        <div class="hw-bus"><span></span></div>
+        <div class="hw-chip hw-gpu">
+          <div class="hw-label">ATI XENOS · 500 MHz</div>
+          <div class="hw-edram">10 MB eDRAM</div>
+          <div class="hw-foot">720p NATIVO</div>
+        </div>
+        <div class="hw-bus"><span></span></div>
+        <div class="hw-chip hw-mem">
+          <div class="hw-label">512 MB GDDR3</div>
+          <div class="hw-bar"><b style="width:100%"></b></div>
+          <div class="hw-foot">MEMÓRIA UNIFICADA</div>
+        </div>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-item"><h3>Engine própria</h3><p data-i18n="tech.t1">Escrita do zero para o Xbox 360. Sem engine de terceiros, sem camadas de compatibilidade.</p></div>
+        <div class="tech-item"><h3>Gráficos nativos</h3><p data-i18n="tech.t2">Iluminação, sombras, terreno, água e interface renderizados em 720p nativo.</p></div>
+        <div class="tech-item"><h3>Multinúcleo</h3><p data-i18n="tech.t3">Feita para os três núcleos do Xenon trabalharem juntos.</p></div>
+        <div class="tech-item"><h3>BYOA</h3><p data-i18n="tech.t4">Você traz a sua cópia do jogo; nenhum arquivo proprietário é distribuído.</p></div>
+        <div class="tech-item"><h3>Áudio</h3><p data-i18n="tech.t5">Música e efeitos sonoros 3D nativos do console.</p></div>
+        <div class="tech-item"><h3>Validado no console</h3><p data-i18n="tech.t6">Cada recurso é testado em hardware real antes de ser anunciado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ APOIE ══════════════ -->
+  <section class="section section-donate" id="apoie">
+    <div class="leaf-edge" aria-hidden="true"></div>
+    <img class="vine vine-r" src="assets/art/vine.svg" alt="" aria-hidden="true">
+    <div class="embers" id="embers" aria-hidden="true"></div>
+    <div class="container">
+      <h2 class="section-title" data-i18n="donate.title">Apoie o projeto</h2>
+      <p class="section-lead" data-i18n="donate.lead">Este é um projeto pessoal, tocado com teimosia nas horas vagas e validado em hardware real. Do Brasil ou de qualquer lugar do mundo — qualquer contribuição mantém a fogueira acesa, literalmente.</p>
+
+      <!-- Meta de lançamento (valores em CONFIG.goal no main.js) -->
+      <div class="goal" id="goal">
+        <div class="goal-head">
+          <div>
+            <span class="goal-kicker" data-i18n="goal.kicker">Meta de lançamento</span>
+            <h3 data-i18n="goal.title">Levar o ArkBox360 ao ar</h3>
+          </div>
+          <strong class="goal-pct" id="goalPct">0%</strong>
+        </div>
+        <div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalBar">
+          <div class="goal-fill" id="goalFill"></div>
+        </div>
+        <div class="goal-meta">
+          <span id="goalRaised"></span>
+          <span id="goalUpdated"></span>
+        </div>
+        <p class="goal-note" data-i18n="goal.note">Ao bater a meta, o projeto sai do laboratório: release público com guia de instalação passo a passo. Cada contribuição aproxima esse dia.</p>
+      </div>
+
+      <div class="donate-grid">
+        <!-- Brasil: Pix -->
+        <div class="donate-card">
+          <span class="donate-flag">🇧🇷 <span data-i18n="donate.flagBR">Brasil</span></span>
+          <h3 data-i18n="donate.pixTitle">Pix — doação direta</h3>
+          <p data-i18n="donate.pixP1">Doação instantânea, sem intermediários e sem taxas. Aponte a câmera do seu banco ou copie a chave:</p>
+          <div class="pix-box">
+            <div class="pix-qr" id="pixQr">
+              <span data-i18n="donate.qrPlaceholder">QR Code em configuração</span>
+            </div>
+            <div class="pix-key-row">
+              <code id="pixKeyText">—</code>
+              <button type="button" class="btn btn-primary btn-sm" id="copyPixBtn" disabled data-i18n="donate.copyBtn">Copiar chave</button>
+            </div>
+          </div>
+          <p class="donate-note" id="pixKeyTypeNote"><span data-i18n="donate.pixKeyType">Chave Pix:</span> <span id="pixKeyType">—</span></p>
+        </div>
+
+        <!-- Internacional: PayPal + Ko-fi -->
+        <div class="donate-card donate-card-featured">
+          <span class="donate-flag">🌍 <span data-i18n="donate.flagIntl">Internacional</span></span>
+          <h3 data-i18n="donate.intlTitle">PayPal & Ko-fi</h3>
+          <p data-i18n="donate.intlP1">De fora do Brasil? Doe em dólar ou euro pelo PayPal, ou pague um café no Ko-fi — funciona em qualquer país:</p>
+          <div class="btn-stack">
+            <a class="btn btn-primary" id="paypalBtn" href="#" target="_blank" rel="noopener" data-i18n="donate.paypalBtn">Doar via PayPal</a>
+            <a class="btn btn-ghost" id="kofiBtn" href="#" target="_blank" rel="noopener" data-i18n="donate.kofiBtn">☕ Apoiar no Ko-fi</a>
+          </div>
+          <p class="donate-note" data-i18n="donate.intlNote">Sem conta PayPal? O Ko-fi aceita doação avulsa direto pelo navegador. Apoio recorrente também está disponível nos dois.</p>
+        </div>
+
+        <!-- Recorrente: Apoia.se -->
+        <div class="donate-card">
+          <span class="donate-flag">🔁 <span data-i18n="donate.flagRec">Recorrente</span></span>
+          <h3>Apoia.se</h3>
+          <p data-i18n="donate.apoiaP1">Prefere apoio mensal? Assine no Apoia.se — aceita cartão nacional e internacional, e você acompanha os bastidores do desenvolvimento:</p>
+          <div class="btn-stack">
+            <a class="btn btn-ghost" id="apoiaSeBtn" href="#" target="_blank" rel="noopener" data-i18n="donate.apoiaBtn">Apoiar no Apoia.se</a>
+          </div>
+          <p class="donate-note" data-i18n="donate.apoiaNote">Apoio mensal ajuda a planejar as próximas fases com previsibilidade.</p>
+        </div>
+      </div>
+
+      <div class="what-funds">
+        <h3 data-i18n="donate.fundsTitle">O que o seu apoio financia</h3>
+        <ul>
+          <li data-i18n="donate.f1">🎮 Consoles Xbox 360 (JTAG/RGH) e periféricos usados para desenvolvimento e testes em hardware real</li>
+          <li data-i18n="donate.f2">💾 HDDs, pen drives e cabos para testar as builds no console</li>
+          <li data-i18n="donate.f3">⏰ Horas de desenvolvimento nas noites e fins de semana do projeto</li>
+          <li data-i18n="donate.f4">🔬 Equipamento de teste e medição</li>
+          <li data-i18n="donate.f5">🌐 Hospedagem do site e distribuição do projeto</li>
+        </ul>
+        <p class="donate-note" data-i18n="donate.transparency">Transparência: cada marco concluído é anunciado aqui, com capturas do console. Quem apoia recebe agradecimento público (no site e nos créditos do jogo) mediante pedido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ AVISO LEGAL ══════════════ -->
+  <section class="section section-legal">
+    <div class="container legal-box">
+      <h2 data-i18n="legal.title">Aviso legal</h2>
+      <p data-i18n="legal.p1">ArkBox360 é um <strong>projeto homebrew de fã, sem fins lucrativos</strong>. Nenhum asset proprietário é distribuído: ARK: Survival Evolved é marca e propriedade da Studio Wildcard / Grove Street Games, e Xbox 360 é marca da Microsoft. Este projeto <strong>não é afiliado, endossado ou financiado</strong> por nenhuma dessas empresas.</p>
+      <p data-i18n="legal.p2">As doações destinam-se exclusivamente ao desenvolvimento deste projeto homebrew.</p>
+    </div>
+  </section>
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer">
+    <div class="leaf-edge" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo"><i class="rol-mini" aria-hidden="true"><b></b><b></b><b></b><b></b></i>ARK<span>BOX</span>360</span>
+        <p data-i18n="footer.tagline">De um Dodo animado a bosses multi-fase: um console de 2005 sobrevivendo a um mundo aberto de 2015.</p>
+      </div>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+        <a href="#apoie" data-i18n="footer.donate">Apoie</a>
+      </nav>
+    </div>
+    <div class="container footer-copy">
+      <span data-i18n="footer.copy">Projeto homebrew BYOA. Nenhum asset proprietário distribuído. Sem afiliação com Studio Wildcard, Grove Street Games ou Microsoft.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Pop-up de conquista (aparece ao chegar no roadmap) -->
+  <div class="achievement" id="achievement" role="status" aria-live="polite">
+    <div class="ach-icon"><svg><use href="#i-trophy"/></svg></div>
+    <div class="ach-text">
+      <small data-i18n="ach.label">Conquista desbloqueada</small>
+      <strong><span class="ach-g">1000G</span> · <span data-i18n="ach.title">10 de 18 etapas concluídas</span></strong>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
