@@ -8,12 +8,12 @@
    ──────────────────────────────────────────────────────────── */
 const CONFIG = {
   /* Doações */
-  pixKey: "",          // Sua chave Pix (ex.: e-mail, celular, CPF/CNPJ ou chave aleatória). Deixe "" se ainda não configurou.
-  pixKeyType: "",      // Tipo da chave: "E-mail", "Celular", "CPF", "CNPJ" ou "Aleatória"
-  pixQr: "",           // Caminho da imagem do QR Code estático (ex.: "assets/pix-qr.png"). Gere no app do banco e salve em site/assets/.
+  pixKey: "d7358879-a7de-4cc9-a2ad-6dcec1036945", // Chave Pix aleatória do projeto (pública no site — botão copiar).
+  pixKeyType: "Aleatória", // Tipo da chave: "E-mail", "Celular", "CPF", "CNPJ" ou "Aleatória"
+  pixQr: "",           // QR estático ainda não configurado — gere no app do banco e salve em assets/pix-qr.png.
   paypalMe: "",        // Usuário do PayPal.me (ex.: "arkbox360" → https://paypal.me/arkbox360). Deixe "" se ainda não tem.
-  kofi: "",            // Usuário do Ko-fi (ex.: "arkbox360" → https://ko-fi.com/arkbox360). Deixe "" se ainda não tem.
-  apoiaSe: "",         // URL da campanha no Apoia.se (ex.: "https://apoia.se/arkbox360"). Deixe "" se ainda não tem.
+  kofi: "aluccca",     // https://ko-fi.com/aluccca
+  apoiaSe: "https://apoia.se/alluccca", // URL pública da campanha.
 
   /* Meta de doação para o lançamento público.
      amountUsd: meta em dólar (EN mostra exatamente esse valor; PT mostra convertida em reais).
