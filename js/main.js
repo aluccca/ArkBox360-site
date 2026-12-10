@@ -92,7 +92,6 @@ const I18N = {
 
     "hero.badge1": "Homebrew",
     "hero.badge2": "Xbox 360",
-    "hero.badge3": "100% Offline",
     "hero.badge4": "BYOA",
     "hero.title": "ARK: Survival Evolved<br><em>no Xbox 360</em>",
     "hero.sub": "Um projeto homebrew que recria a experiência de sobrevivência de ARK nativamente no console — engine própria, sem servidor, sem loja. Só você, os dinossauros e um console de 2005.",
@@ -261,7 +260,6 @@ const I18N = {
 
     "hero.badge1": "Homebrew",
     "hero.badge2": "Xbox 360",
-    "hero.badge3": "100% Offline",
     "hero.badge4": "BYOA",
     "hero.title": "ARK: Survival Evolved<br><em>on Xbox 360</em>",
     "hero.sub": "A homebrew project that recreates the ARK survival experience natively on the console — our own engine, no servers, no store. Just you, the dinosaurs and a 2005 console.",
