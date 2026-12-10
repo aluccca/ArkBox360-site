@@ -20,7 +20,7 @@ const CONFIG = {
      raisedBrl: total arrecadado, somado em reais (Pix, PayPal, Ko-fi, Apoia.se) — atualize à mão.
      brlPerUsd: quantos R$ valem US$ 1; ajuste quando o câmbio mudar.
      amountUsd: 0 esconde a meta do site. */
-  goal: { amountUsd: 1000, raisedBrl: 0, brlPerUsd: 5.5, supporters: 0, updated: "2026-12-08" },
+  goal: { amountUsd: 1000, raisedBrl: 0, brlPerUsd: 5.5, supporters: 0, updated: "2026-12-10" },
 
   /* Progresso do projeto (anel de conclusão) */
   completion: { done: 10, total: 18 }, // realista (10/dez/2026): M0–M9 validados no console; M10 (30 FPS sob carga) e M11 (validação final) em andamento; total = M0–M11 + fases P3–P8 de paridade (docs/08)
