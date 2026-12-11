@@ -10,7 +10,7 @@ const CONFIG = {
   /* Doações */
   pixKey: "d7358879-a7de-4cc9-a2ad-6dcec1036945", // Chave Pix aleatória do projeto (pública no site — botão copiar).
   pixKeyType: "Aleatória", // Tipo da chave: "E-mail", "Celular", "CPF", "CNPJ" ou "Aleatória"
-  pixQr: "",           // QR estático ainda não configurado — gere no app do banco e salve em assets/pix-qr.png.
+  pixQr: "assets/pix-qr.png", // QR estático gerado do código copia-e-cola (valor fixo, sem valor embutido).
   paypalMe: "",        // Usuário do PayPal.me (ex.: "arkbox360" → https://paypal.me/arkbox360). Deixe "" se ainda não tem.
   kofi: "aluccca",     // https://ko-fi.com/aluccca
   apoiaSe: "https://apoia.se/alluccca", // URL pública da campanha.
