@@ -41,10 +41,10 @@
     <div class="container nav-inner">
       <a href="#topo" class="logo"><i class="rol-mini" aria-hidden="true"><b></b><b></b><b></b><b></b></i>ARK<span>BOX</span>360</a>
       <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#trailers" data-i18n="nav.trailers">Trailers</a>
+        <a href="#galeria" data-i18n="nav.galeria">Galeria</a>
         <a href="#projeto" data-i18n="nav.projeto">O Projeto</a>
         <a href="#recursos" data-i18n="nav.recursos">Recursos</a>
-        <a href="#galeria" data-i18n="nav.galeria">Galeria</a>
-        <a href="#trailers" data-i18n="nav.trailers">Trailers</a>
         <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
         <a href="#apoie" data-i18n="nav.apoie">Apoie</a>
       </nav>
@@ -121,6 +121,31 @@
       </figure>
     </div>
   </section>
+
+<!-- ══════════════ TRAILERS ══════════════ -->
+  <section class="section section-alt" id="trailers">
+    <div class="leaf-edge" aria-hidden="true"></div>
+    <div class="container">
+      <h2 class="section-title" data-i18n="trailers.title">Trailers & Gameplay</h2>
+      <p class="section-lead" data-i18n="trailers.lead">Gameplay gravado direto do console. Sem corte, sem truque — só o hardware de 2005 suando para segurar um ecossistema inteiro.</p>
+      <div class="trailers-grid" id="trailersGrid"></div>
+    </div>
+  </section>
+
+<!-- ══════════════ GALERIA (CARROSSEL) ══════════════ -->
+  <section class="section" id="galeria">
+    <div class="container">
+      <h2 class="section-title" data-i18n="galeria.title">Galeria</h2>
+      <p class="section-lead" data-i18n="galeria.lead">Capturas reais do protótipo rodando em Xbox 360 — sem emulador, sem render de marketing. O que você vê é o Xenon de verdade.</p>
+      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carrossel" data-i18n-attr-aria="galeria.aria">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button type="button" class="carousel-btn prev" id="carPrev" aria-label="Anterior">‹</button>
+        <button type="button" class="carousel-btn next" id="carNext" aria-label="Próxima">›</button>
+        <div class="carousel-dots" id="carDots"></div>
+      </div>
+    </div>
+  </section>
+
 
   <!-- ══════════════ PAINEL DE PROGRESSO + STATS ══════════════ -->
   <section class="stats" id="progresso">
@@ -224,30 +249,6 @@
   </section>
 
   <div class="dino-track" aria-hidden="true"></div>
-
-  <!-- ══════════════ GALERIA (CARROSSEL) ══════════════ -->
-  <section class="section" id="galeria">
-    <div class="container">
-      <h2 class="section-title" data-i18n="galeria.title">Galeria</h2>
-      <p class="section-lead" data-i18n="galeria.lead">Capturas reais do protótipo rodando em Xbox 360 — sem emulador, sem render de marketing. O que você vê é o Xenon de verdade.</p>
-      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carrossel" data-i18n-attr-aria="galeria.aria">
-        <div class="carousel-track" id="carouselTrack"></div>
-        <button type="button" class="carousel-btn prev" id="carPrev" aria-label="Anterior">‹</button>
-        <button type="button" class="carousel-btn next" id="carNext" aria-label="Próxima">›</button>
-        <div class="carousel-dots" id="carDots"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════ TRAILERS ══════════════ -->
-  <section class="section section-alt" id="trailers">
-    <div class="leaf-edge" aria-hidden="true"></div>
-    <div class="container">
-      <h2 class="section-title" data-i18n="trailers.title">Trailers & Gameplay</h2>
-      <p class="section-lead" data-i18n="trailers.lead">Gameplay gravado direto do console. Sem corte, sem truque — só o hardware de 2005 suando para segurar um ecossistema inteiro.</p>
-      <div class="trailers-grid" id="trailersGrid"></div>
-    </div>
-  </section>
 
   <!-- ══════════════ ROADMAP ══════════════ -->
   <section class="section" id="roadmap">
