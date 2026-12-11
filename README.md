@@ -11,7 +11,7 @@ engine e a documentação do projeto ficam no repositório `ArkBox360`.
 ```
 index.html            # página única (todas as seções)
 css/style.css         # tema selva pré-histórica + Xbox 360
-js/main.js            # ⚙️ CONFIG (galeria, trailers, doações, progresso) + i18n PT/EN
+js/main.js            # ⚙️ CONFIG (galeria, trailers, doações, progresso) + i18n EN/PT/ES/FR/ZH/HI
 assets/
 ├── img/              # ilustrações de fundo (hero, fogueira, fóssil, og-card)
 ├── art/              # artes vetoriais (pteranodonte, cipós, franjas, T-Rex)
@@ -21,8 +21,8 @@ assets/
 
 Notas de conteúdo:
 
-- **Inglês é o idioma padrão** (botão EN primeiro); a escolha PT/EN do
-  visitante é lembrada.
+- **Inglês é o idioma padrão** (botão EN primeiro); a escolha de idioma do
+  visitante é lembrada (EN/PT/ES/FR/ZH/HI).
 - Vídeo: gameplay real de 07/dez/2026 já transcodificado para web
   (720p, faststart, ~30 MB — arquivo >100 MB não passa no GitHub Pages).
 - Fora deste repo de propósito: PNGs originais de `timeline/` e buffers de

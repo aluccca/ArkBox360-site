@@ -1446,6 +1446,8 @@ body::before {
 @media (max-width: 760px) {
   .nav-links { display: none; }
   .nav-inner { justify-content: space-between; }
+  .nav-actions { gap: 8px; }
+  .lang-switch button { padding: 7px 8px; font-size: 12px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .timeline li { flex-wrap: wrap; }
   .tl-status { order: 3; }
