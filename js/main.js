@@ -11,13 +11,12 @@ const CONFIG = {
   pixKey: "d7358879-a7de-4cc9-a2ad-6dcec1036945", // Chave Pix aleatória do projeto (pública no site — botão copiar).
   pixKeyType: "Aleatória", // Tipo da chave: "E-mail", "Celular", "CPF", "CNPJ" ou "Aleatória"
   pixQr: "assets/pix-qr.png", // QR estático gerado do código copia-e-cola (valor fixo, sem valor embutido).
-  paypalMe: "",        // Usuário do PayPal.me (ex.: "arkbox360" → https://paypal.me/arkbox360). Deixe "" se ainda não tem.
   kofi: "aluccca",     // https://ko-fi.com/aluccca
   apoiaSe: "https://apoia.se/alluccca", // URL pública da campanha.
 
   /* Meta de doação para o lançamento público.
      amountUsd: meta em dólar (EN mostra exatamente esse valor; PT mostra convertida em reais).
-     raisedBrl: total arrecadado, somado em reais (Pix, PayPal, Ko-fi, Apoia.se) — atualize à mão.
+     raisedBrl: total arrecadado, somado em reais (Pix, Ko-fi, Apoia.se) — atualize à mão.
      brlPerUsd: quantos R$ valem US$ 1; ajuste quando o câmbio mudar.
      amountUsd: 0 esconde a meta do site. */
   goal: { amountUsd: 1000, raisedBrl: 0, brlPerUsd: 5.5, supporters: 0, updated: "2026-12-10" },
@@ -269,11 +268,10 @@ const I18N = {
     "donate.qrPlaceholder": "QR Code em configuração",
     "donate.copyBtn": "Copiar chave",
     "donate.pixKeyType": "Chave Pix:",
-    "donate.intlTitle": "PayPal & Ko-fi",
-    "donate.intlP1": "De fora do Brasil? Doe em dólar ou euro pelo PayPal, ou pague um café no Ko-fi — funciona em qualquer país:",
-    "donate.paypalBtn": "Doar via PayPal",
+    "donate.intlTitle": "Ko-fi",
+    "donate.intlP1": "De fora do Brasil? Apoie em dólar ou euro pelo Ko-fi — funciona em qualquer país:",
     "donate.kofiBtn": "☕ Apoiar no Ko-fi",
-    "donate.intlNote": "Sem conta PayPal? O Ko-fi aceita doação avulsa direto pelo navegador. Apoio recorrente também está disponível nos dois.",
+    "donate.intlNote": "O Ko-fi aceita doação avulsa direto pelo navegador, sem precisar de conta. Apoio recorrente também está disponível.",
     "donate.apoiaP1": "Prefere apoio mensal? Assine no Apoia.se — aceita cartão nacional e internacional, e você acompanha os bastidores do desenvolvimento:",
     "donate.apoiaBtn": "Apoiar no Apoia.se",
     "donate.apoiaNote": "Apoio mensal ajuda a planejar as próximas fases com previsibilidade.",
@@ -437,11 +435,10 @@ const I18N = {
     "donate.qrPlaceholder": "QR code being set up",
     "donate.copyBtn": "Copy key",
     "donate.pixKeyType": "Pix key:",
-    "donate.intlTitle": "PayPal & Ko-fi",
-    "donate.intlP1": "Outside Brazil? Donate in dollars or euros via PayPal, or buy us a coffee on Ko-fi — works in any country:",
-    "donate.paypalBtn": "Donate via PayPal",
+    "donate.intlTitle": "Ko-fi",
+    "donate.intlP1": "Outside Brazil? Support in dollars or euros on Ko-fi — it works in any country:",
     "donate.kofiBtn": "☕ Support on Ko-fi",
-    "donate.intlNote": "No PayPal account? Ko-fi accepts one-off donations right in the browser. Recurring support is available on both.",
+    "donate.intlNote": "Ko-fi accepts one-off donations right in the browser, no account needed. Recurring support is available too.",
     "donate.apoiaP1": "Prefer monthly support? Subscribe on Apoia.se — it accepts national and international cards, and you follow the development behind the scenes:",
     "donate.apoiaBtn": "Support on Apoia.se",
     "donate.apoiaNote": "Monthly support helps plan the next phases with predictability.",
@@ -594,11 +591,10 @@ const I18N = {
     "donate.qrPlaceholder": "Código QR en configuración",
     "donate.copyBtn": "Copiar clave",
     "donate.pixKeyType": "Clave Pix:",
-    "donate.intlTitle": "PayPal y Ko-fi",
-    "donate.intlP1": "¿Fuera de Brasil? Dona en dólares o euros por PayPal, o invita un café en Ko-fi: ¡funciona en cualquier país!",
-    "donate.paypalBtn": "Donar con PayPal",
+    "donate.intlTitle": "Ko-fi",
+    "donate.intlP1": "¿Fuera de Brasil? Apoya en dólares o euros en Ko-fi: ¡funciona en cualquier país!",
     "donate.kofiBtn": "☕ Apoyar en Ko-fi",
-    "donate.intlNote": "¿Sin cuenta PayPal? Ko-fi acepta donaciones puntuales desde el navegador. El apoyo recurrente también está disponible en ambos.",
+    "donate.intlNote": "Ko-fi acepta donaciones puntuales directamente en el navegador, sin necesidad de cuenta. El apoyo recurrente también está disponible.",
     "donate.apoiaP1": "¿Prefieres apoyo mensual? Suscríbete en Apoia.se — acepta tarjetas nacionales e internacionales y sigues el desarrollo tras bambalinas:",
     "donate.apoiaBtn": "Apoyar en Apoia.se",
     "donate.apoiaNote": "El apoyo mensual ayuda a planificar las próximas fases con previsibilidad.",
@@ -748,11 +744,10 @@ const I18N = {
     "donate.qrPlaceholder": "QR Code en cours de configuration",
     "donate.copyBtn": "Copier la clé",
     "donate.pixKeyType": "Clé Pix :",
-    "donate.intlTitle": "PayPal et Ko-fi",
-    "donate.intlP1": "Hors du Brésil ? Donnez en dollars ou en euros via PayPal, ou offrez un café sur Ko-fi — ça marche partout :",
-    "donate.paypalBtn": "Donner via PayPal",
+    "donate.intlTitle": "Ko-fi",
+    "donate.intlP1": "Hors du Brésil ? Soutenez en dollars ou en euros sur Ko-fi — ça marche partout :",
     "donate.kofiBtn": "☕ Soutenir sur Ko-fi",
-    "donate.intlNote": "Pas de compte PayPal ? Ko-fi accepte les dons ponctuels directement dans le navigateur. Le soutien récurrent est disponible sur les deux.",
+    "donate.intlNote": "Ko-fi accepte les dons ponctuels directement dans le navigateur, sans compte. Le soutien récurrent est aussi disponible.",
     "donate.apoiaP1": "Vous préférez un soutien mensuel ? Abonnez-vous sur Apoia.se — cartes nationales et internationales acceptées, et vous suivez les coulisses du développement :",
     "donate.apoiaBtn": "Soutenir sur Apoia.se",
     "donate.apoiaNote": "Le soutien mensuel aide à planifier les prochaines étapes avec prévisibilité.",
@@ -902,11 +897,10 @@ const I18N = {
     "donate.qrPlaceholder": "二维码配置中",
     "donate.copyBtn": "复制密钥",
     "donate.pixKeyType": "Pix 密钥：",
-    "donate.intlTitle": "PayPal 与 Ko-fi",
-    "donate.intlP1": "在巴西以外？通过 PayPal 以美元或欧元捐助，或者在 Ko-fi 请我们喝杯咖啡——任何国家都适用：",
-    "donate.paypalBtn": "通过 PayPal 捐助",
+    "donate.intlTitle": "Ko-fi",
+    "donate.intlP1": "在巴西以外？通过 Ko-fi 以美元或欧元支持——任何国家都适用：",
     "donate.kofiBtn": "☕ 在 Ko-fi 支持",
-    "donate.intlNote": "没有 PayPal 账户？Ko-fi 可直接在浏览器中一次性捐助。两者都支持定期支持。",
+    "donate.intlNote": "Ko-fi 可直接在浏览器中一次性捐助，无需账户。也支持定期支持。",
     "donate.apoiaP1": "想要每月支持？在 Apoia.se 订阅——接受国内外银行卡，并能了解开发幕后：",
     "donate.apoiaBtn": "在 Apoia.se 支持",
     "donate.apoiaNote": "每月支持有助于可预测地规划后续阶段。",
@@ -1056,11 +1050,10 @@ const I18N = {
     "donate.qrPlaceholder": "QR कोड सेट किया जा रहा है",
     "donate.copyBtn": "कुंजी कॉपी करें",
     "donate.pixKeyType": "Pix कुंजी:",
-    "donate.intlTitle": "PayPal और Ko-fi",
-    "donate.intlP1": "ब्राज़ील से बाहर? PayPal से डॉलर या यूरो में दान करें, या Ko-fi पर कॉफ़ी खरीदें — किसी भी देश में काम करता है:",
-    "donate.paypalBtn": "PayPal से दान करें",
+    "donate.intlTitle": "Ko-fi",
+    "donate.intlP1": "ब्राज़ील से बाहर? Ko-fi पर डॉलर या यूरो में समर्थन करें — किसी भी देश में काम करता है:",
     "donate.kofiBtn": "☕ Ko-fi पर समर्थन करें",
-    "donate.intlNote": "PayPal खाता नहीं है? Ko-fi ब्राउज़र में ही एक-बार दान स्वीकार करता है। आवर्ती समर्थन दोनों पर उपलब्ध है।",
+    "donate.intlNote": "Ko-fi ब्राउज़र में ही बिना खाते के एक-बार दान स्वीकार करता है। आवर्ती समर्थन भी उपलब्ध है।",
     "donate.apoiaP1": "मासिक समर्थन पसंद है? Apoia.se पर सब्सक्राइब करें — राष्ट्रीय और अंतर्राष्ट्रीय कार्ड स्वीकार करता है, और आप विकास की पर्दे-पीछे की झलकें देखते हैं:",
     "donate.apoiaBtn": "Apoia.se पर समर्थन करें",
     "donate.apoiaNote": "मासिक समर्थन अगले चरणों की योजना पूर्वानुमेयता के साथ बनाने में मदद करता है।",
@@ -1385,7 +1378,7 @@ function renderTrailers() {
 }
 
 /* ────────────────────────────────────────────────────────────
-   Doações — Pix, PayPal, Ko-fi, Apoia.se
+   Doações — Pix, Ko-fi, Apoia.se
    ──────────────────────────────────────────────────────────── */
 function initDonations() {
   // Pix
@@ -1441,7 +1434,6 @@ function initDonations() {
       el.title = t("donate.notConfigured");
     }
   };
-  setupLink("#paypalBtn", CONFIG.paypalMe ? `https://paypal.me/${CONFIG.paypalMe}` : "");
   setupLink("#kofiBtn", CONFIG.kofi ? `https://ko-fi.com/${CONFIG.kofi}` : "");
   setupLink("#apoiaSeBtn", CONFIG.apoiaSe);
 
