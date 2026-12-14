@@ -465,7 +465,7 @@ const I18N = {
   },
   es: {
     "nav.projeto": "El proyecto",
-    "nav.recursos": "Características",
+    "nav.recursos": "Funciones",
     "nav.galeria": "Galería",
     "nav.trailers": "Tráilers",
     "nav.roadmap": "Hoja de ruta",

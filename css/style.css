@@ -126,13 +126,13 @@ body {
   transition: background 0.15s, color 0.15s;
 }
 .lang-switch button.active { background: var(--amber); color: #241703; }
-@media (max-width: 1100px) {
-  .nav-inner { gap: 12px; }
+@media (max-width: 1240px) {
+  .nav-inner { gap: 10px; }
   .logo { font-size: 20px; }
-  .nav-links { gap: 12px; }
+  .nav-links { gap: 10px; }
   .nav-links a { font-size: 13px; }
   .nav-actions { gap: 8px; }
-  .lang-switch button { padding: 7px 7px; font-size: 12px; }
+  .lang-switch button { padding: 7px 6px; font-size: 12px; }
   .nav-actions .btn-sm { padding: 8px 12px; }
 }
 @media (max-width: 900px) {
