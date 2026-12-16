@@ -1494,7 +1494,8 @@ function initDonations() {
 function goalPercent() {
   const g = CONFIG.goal;
   if (!g || !g.amountUsd || !(g.brlPerUsd > 0)) return 0;
-  return Math.min(100, Math.floor((g.raisedBrl / (g.amountUsd * g.brlPerUsd)) * 100));
+  const raisedBase = g.raisedBaseBrl != null ? g.raisedBaseBrl : g.raisedBrl;
+  return Math.min(100, Math.round((raisedBase / (g.amountUsd * g.brlPerUsd)) * 100));
 }
 
 function renderGoal() {
@@ -1507,11 +1508,18 @@ function renderGoal() {
     return;
   }
   const locale = { pt: "pt-BR", en: "en-US", es: "es-ES", fr: "fr-FR", zh: "zh-CN", hi: "hi-IN" }[lang] || "en-US";
-  // PT: reais (meta convertida, arredondada para centenas). EN: dólares (arrecadado convertido).
   const usd = lang !== "pt";
-  const fmt = new Intl.NumberFormat(locale, { style: "currency", currency: usd ? "USD" : "BRL", maximumFractionDigits: 0 });
-  const goalTxt = fmt.format(usd ? g.amountUsd : Math.round((g.amountUsd * g.brlPerUsd) / 100) * 100);
-  const raisedTxt0 = fmt.format(usd ? Math.floor(g.raisedBrl / g.brlPerUsd) : g.raisedBrl);
+  // Base comum: BRL. raisedBaseBrl (opcional) já soma doações em USD convertidas no câmbio do CONFIG;
+  // se ausente, cai no comportamento antigo (raisedBrl puro).
+  const raisedBase = g.raisedBaseBrl != null ? g.raisedBaseBrl : g.raisedBrl;
+  const fmtMain = new Intl.NumberFormat(locale, { style: "currency", currency: usd ? "USD" : "BRL", maximumFractionDigits: 0 });
+  const fmtOther = new Intl.NumberFormat(locale, { style: "currency", currency: usd ? "BRL" : "USD", maximumFractionDigits: 0 });
+  const goalMain = usd ? g.amountUsd : Math.round((g.amountUsd * g.brlPerUsd) / 100) * 100;
+  const goalOther = usd ? Math.round((g.amountUsd * g.brlPerUsd) / 100) * 100 : g.amountUsd;
+  const raisedMain = usd ? raisedBase / g.brlPerUsd : raisedBase;
+  const raisedOther = usd ? raisedBase : raisedBase / g.brlPerUsd;
+  const goalTxt = fmtMain.format(goalMain) + " · " + fmtOther.format(goalOther);
+  const raisedTxt0 = fmtMain.format(raisedMain) + " · " + fmtOther.format(raisedOther);
   const pct = goalPercent();
 
   let raisedTxt = fillTemplate(t("goal.raised"), { raised: raisedTxt0, amount: goalTxt });
